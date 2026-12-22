@@ -16,6 +16,13 @@ a reactive Spring Cloud Gateway (Spring Boot 4.2, Spring Cloud 2026.0, Java 25).
 | `GATEWAY_PORT` | `8081` | Port the gateway listens on |
 | `APP_UPSTREAM` | `http://localhost:8080` | Where the chat app listens |
 
+## HTTPS (profile `tls`)
+Set `SPRING_PROFILES_ACTIVE=tls` to serve HTTPS (default port 8443, `GATEWAY_PORT`). It reads PEM files from
+`/certs/fullchain.pem` and `/certs/privkey.pem` (override with `TLS_CERT` / `TLS_KEY`, e.g. `file:/path/x.pem`).
+The SSL bundle reloads the files when they change, so Let's Encrypt renewals need no restart.
+Verified locally: HTTPS works, plain HTTP to the TLS port fails, and swapping the certificate files changes the
+served certificate without a restart. (This is a manual check, not an automated test.)
+
 ## Build and test
 ```
 ./mvnw verify
@@ -26,6 +33,6 @@ Push to `main` builds the image and pushes `bngferoz/springboot-rag-gateway:late
 Docker Hub (needs the repository secret `DOCKERHUB_TOKEN`). Pull requests build and test only.
 
 ## Not yet done
-TLS certificate, deployment on the VM, API-key check and rate limiting at the gateway.
+API-key check and rate limiting at the gateway.
 
 No secrets belong in this repo.
